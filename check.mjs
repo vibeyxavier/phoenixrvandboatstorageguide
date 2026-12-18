@@ -9,7 +9,7 @@ for(const f of files){
  const desc=h.match(/<meta name="description" content="([^"]*)">/)?.[1];
  if(!desc)err.push(`${f}: no description`);else if(descriptions.has(desc))err.push(`${f}: same description as ${descriptions.get(desc)}`);else descriptions.set(desc,f);
  if((h.match(/<h1/g)||[]).length!==1)err.push(`${f}: needs exactly one h1`);
- const noindex=h.includes('name="robots" content="noindex"');
+ const noindex=/name="robots" content="[^"]*noindex/.test(h);
  const canon=[...h.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(m=>m[1]);
  if(noindex&&canon.length)err.push(`${f}: noindex page has a canonical`);
  if(!noindex){if(canon.length!==1)err.push(`${f}: expected one canonical`);else if(canonicals.has(canon[0]))err.push(`${f}: duplicate canonical ${canon[0]}`);else canonicals.set(canon[0],f);}
@@ -28,5 +28,23 @@ const data=JSON.parse(fs.readFileSync('data/facilities.json','utf8'));const ids=
 for(const x of data){if(ids.has(x.id))err.push('duplicate id '+x.id);ids.add(x.id);
  if(!/^\d{3}-\d{3}-\d{4}$/.test(x.phone))err.push(x.id+': phone');if(!/AZ \d{5}$/.test(x.address))err.push(x.id+': address');
  if(!/^https?:\/\//.test(x.website))err.push(x.id+': website');if(!/^\d{4}-\d\d-\d\d$/.test(x.checked))err.push(x.id+': checked date')}
+const dayPage='dist/24-hour/index.html';
+if(fs.existsSync(dayPage)){
+ const dayHtml=fs.readFileSync(dayPage,'utf8');
+ const listed=(dayHtml.match(/<li class="card/g)||[]).length;
+ if(listed<5){
+  if(!/noindex/.test(dayHtml))err.push('24-hour page should be noindex while it has fewer than 5 facilities');
+  if(locs.some(u=>u.endsWith('/24-hour/')))err.push('24-hour page is in the sitemap');
+ }
+}
+if(!fs.existsSync('dist/privacy/index.html'))err.push('missing privacy page');
+if(!fs.existsSync('dist/og.png'))err.push('missing og.png');
+if(fs.existsSync('dist/DIRECTORY-CONTEXT.md'))err.push('context file was published');
+const home=fs.readFileSync('dist/index.html','utf8');
+if(!home.includes('https://www.googletagmanager.com/gtm.js?id=GTM-5TJS7F59'))err.push('home missing tag');
+if(!home.includes('maps.googleapis.com/maps/api/js'))err.push('home missing google maps');
+if(home.includes('<figcaption>')||home.includes('<svg class="map"'))err.push('home still has the drawn map');
+if(!home.includes('og:image'))err.push('home missing og:image');
+if(home.includes('gtag(\'config\''))err.push('home sends a config call the owner did not provide');
 if(err.length){console.error(err.join('\n'));process.exit(1)}
 console.log(`OK: ${files.length} pages, ${data.length} facilities, no broken internal links`);
