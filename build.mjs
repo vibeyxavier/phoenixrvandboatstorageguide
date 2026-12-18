@@ -45,7 +45,15 @@ function details(f){
 }
 function actions(f){
  const rel=f.sponsored?'sponsored noopener':'nofollow noopener';
- return `<p class="act"><a class="btn" href="tel:${telE164(f)}">Call ${f.phone}</a><a class="btn ghost" href="${esc(f.website)}" target="_blank" rel="${rel}">Visit website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(f.name+', '+f.address)}" target="_blank" rel="nofollow noopener">Directions</a></p>`;
+ const mark=` data-facility="${esc(f.id)}" data-area="${esc(f.area)}"`;
+ return `<p class="act"><a class="btn" href="tel:${telE164(f)}"${mark}>Call ${f.phone}</a><a class="btn ghost" href="${esc(f.website)}" target="_blank" rel="${rel}" data-kind="website"${mark}>Visit website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(f.name+', '+f.address)}" target="_blank" rel="nofollow noopener" data-kind="directions"${mark}>Directions</a></p>`;
+}
+function facilityTitle(f){
+ const cityInName=f.name.toLowerCase().includes(f.city.toLowerCase());
+ const saysRvAndBoat=/\brv\b/i.test(f.name)&&/\bboat\b/i.test(f.name);
+ const head=cityInName?f.name:`${f.name}, ${f.city}`;
+ const tail=saysRvAndBoat?(f.prices.length?'Prices and Access':'Access and Amenities'):'RV and Boat Storage';
+ return `${head}: ${tail}`;
 }
 function art(f){
  const covered=f.types.includes('covered');
@@ -85,18 +93,18 @@ function crumbHtml(crumb){
 const faqHtml=q=>`<section class="band"><div class="wrap"><h2>Common questions</h2><div class="faq">${q.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div></div></section>`;
 
 const pages=[];
-function page({url,title,desc,h1,intro,body,ld=[],noindex=false,crumb,home=false,lastmod}){
+function page({url,title,desc,h1,intro,body,ld=[],noindex=false,crumb,home=false,lastmod,area=''}){
  const depthUrl=origin+url;
  const graph=home?[{'@type':'Organization','@id':origin+'/#org',name:cfg.siteName,url:origin+'/',...(cfg.contactEmail?{email:cfg.contactEmail}:{}),description:'Independent guide to RV and boat storage around Phoenix. This site does not own or operate a storage facility.'},{'@type':'WebSite','@id':origin+'/#website',name:cfg.siteName,url:origin+'/'}]:[];
  graph.push(...ld);
  if(crumb)graph.push({'@type':'BreadcrumbList',itemListElement:crumbItems(crumb,depthUrl).map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:c.item}))});
- const ga=cfg.analyticsId?`<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(cfg.analyticsId)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(cfg.analyticsId)}')</script>`:'';
+ const ga=cfg.analyticsId?`<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());</script><script async src="https://www.googletagmanager.com/gtm.js?id=${esc(cfg.analyticsId)}"></script>`:'';
  const adv=cfg.advertise.enabled&&cfg.advertise.paymentLink;
  const here=href=>href===url?' aria-current="page"':'';
  const mark=`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18L19 6.5H5z"/><path d="M6 10v8M18 10v8"/><path d="M4 18h16"/></svg>`;
  const sub=`<nav class="subnav" aria-label="Sections"><ul>${areas.map(a=>`<li><a href="/${a.slug}/"${here('/'+a.slug+'/')}>${mark.replace('width="26" height="26"','width="18" height="18"')}${a.name}</a></li>`).join('')}${day.length?`<li><a href="/24-hour/"${here('/24-hour/')}>${mark.replace('width="26" height="26"','width="18" height="18"')}24 hour access</a></li>`:''}</ul></nav>`;
- const head=`<header class="site-head"><div class="wrap head-row"><a class="logo" href="/" aria-label="${esc(cfg.siteName)}">${mark}<span>Phoenix RV</span></a><form class="head-search" action="/" method="get" role="search"><label class="sr" for="q-head">Search facilities</label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q-head" name="q" type="search" placeholder="Search a facility or city" autocomplete="off"></form><nav class="head-links" aria-label="Main"><a href="/prices/"${here('/prices/')}>Prices</a><a href="/covered/"${here('/covered/')}>Covered</a><a href="/dump-station/"${here('/dump-station/')}>Dump stations</a><a href="/about/"${here('/about/')}>How we check</a></nav></div></header>${sub}`;
- const foot=`<footer class="site-foot"><div class="wrap foot-grid"><div><p><b>${esc(cfg.siteName)}</b> is an independent guide. We do not own or operate any storage facility. Prices and availability change, so confirm both with the facility before you book.</p>${cfg.contactEmail?`<p>Spotted something out of date? Email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p>`:''}<button class="theme-btn" type="button" data-theme-toggle>Switch theme</button></div><div><h2>Areas</h2><ul>${areas.map(a=>`<li><a href="/${a.slug}/">${a.name}</a></li>`).join('')}</ul></div><div><h2>Compare</h2><ul><li><a href="/prices/">Prices</a></li><li><a href="/covered/">Covered storage</a></li><li><a href="/dump-station/">Dump stations</a></li>${day.length?'<li><a href="/24-hour/">24 hour access</a></li>':''}<li><a href="/how-to-choose/">What to compare</a></li><li><a href="/about/">How we check</a></li>${adv?'<li><a href="/advertise/">Advertise</a></li>':''}</ul></div></div></footer>`;
+ const head=`<header class="site-head"><div class="wrap head-row"><a class="logo" href="/" aria-label="${esc(cfg.siteName)}">${mark}<span class="logo-full">Phoenix RV &amp; Boat Storage Guide</span><span class="logo-short">RV &amp; Boat Storage Guide</span></a><form class="head-search" action="/" method="get" role="search"><label class="sr" for="q-head">Search facilities</label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q-head" name="q" type="search" placeholder="Search a facility or city" autocomplete="off"></form><nav class="head-links" aria-label="Main"><a href="/prices/"${here('/prices/')}>Prices</a><a href="/covered/"${here('/covered/')}>Covered</a><a href="/dump-station/"${here('/dump-station/')}>Dump stations</a><a href="/about/"${here('/about/')}>How we check</a></nav></div></header>${sub}`;
+ const foot=`<footer class="site-foot"><div class="wrap foot-grid"><div><p><b>${esc(cfg.siteName)}</b> is an independent guide. We do not own or operate any storage facility. Prices and availability change, so confirm both with the facility before you book.</p>${cfg.contactEmail?`<p>Spotted something out of date? Email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p>`:''}<button class="theme-btn" type="button" data-theme-toggle>Switch theme</button></div><div><h2>Areas</h2><ul>${areas.map(a=>`<li><a href="/${a.slug}/">${a.name}</a></li>`).join('')}</ul></div><div><h2>Compare</h2><ul><li><a href="/prices/">Prices</a></li><li><a href="/covered/">Covered storage</a></li><li><a href="/dump-station/">Dump stations</a></li>${day.length?'<li><a href="/24-hour/">24 hour access</a></li>':''}<li><a href="/how-to-choose/">What to compare</a></li><li><a href="/about/">How we check</a></li><li><a href="/privacy/">Privacy</a></li>${adv?'<li><a href="/advertise/">Advertise</a></li>':''}</ul></div></div></footer>`;
  const opener=home?`<section class="hero"><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="640" fill="#0b2340"/><path d="M0 390c160-70 280-20 430-60s250-90 390-40 250 20 380-30v380H0z" fill="#14324f"/><path d="M0 470c180-40 300 30 480-10s280-20 420 20 180 10 300-20v180H0z" fill="#1b4a38"/><path d="M690 300h250l-16 28H706z" fill="#e9dcc0"/><path d="M724 328v70M906 328v70" stroke="#e7f2ec" stroke-width="6"/><path d="M700 398h230" stroke="#57c38a" stroke-width="6"/></svg></div><div class="inner"><div class="wrap"><h1 id="hero-h">${esc(h1)}</h1><p>${intro}</p><form class="big-search" action="/" method="get" role="search"><label class="sr" for="q-home">Search a facility or city</label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q-home" data-q name="q" type="search" placeholder="Try a city like Mesa, or a facility name" autocomplete="off"></form></div></div></section>`:`<div class="page-head"><div class="wrap">${crumbHtml(crumb)}<h1>${esc(h1)}</h1><p>${intro}</p></div></div>`;
  const html=`<!doctype html>
 <html lang="en">
@@ -105,9 +113,10 @@ function page({url,title,desc,h1,intro,body,ld=[],noindex=false,crumb,home=false
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${depthUrl}">`}
+${noindex?'<meta name="robots" content="noindex, follow">':`<link rel="canonical" href="${depthUrl}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(cfg.siteName)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${depthUrl}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${origin}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,13 +125,15 @@ ${noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 ${noindex?'':`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>`}${ga}
 </head>
-<body>
+<body${area?` data-area="${esc(area)}"`:''}>
 <a class="sk" href="#main">Skip to content</a>
 ${head}
 <main id="main">${opener}${body}</main>
 ${foot}
 <script src="/theme.js" type="module"></script>
 ${body.includes('data-filter')||home?'<script src="/filter.js" type="module"></script>':''}
+${cfg.analyticsId?'<script src="/track.js"></script>':''}
+${cfg.mapsApiKey&&body.includes('data-map')?`<script src="/map.js"></script><script async src="https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(cfg.mapsApiKey)}&loading=async&callback=initStorageMap"></script>`:''}
 </body>
 </html>
 `;
@@ -159,36 +170,20 @@ for(const p of mapFile.positions){
 }
 const AREA_COLOR={'north-phoenix':'#7dcea0','west-valley':'#f0d78c','east-valley':'#f0b27a','south-west-phoenix':'#85c1e9'};
 function mapBlock(highlight){
- const placed=all.flatMap(f=>{const p=pinById.get(f.id);return p?[{f,p}]:[];});
- const lats=placed.map(x=>x.p.lat),lons=placed.map(x=>x.p.lon);
- const latSpan=Math.max(...lats)-Math.min(...lats),lonSpan=Math.max(...lons)-Math.min(...lons);
- const minLat=Math.min(...lats)-latSpan*0.1,maxLat=Math.max(...lats)+latSpan*0.1;
- const minLon=Math.min(...lons)-lonSpan*0.1,maxLon=Math.max(...lons)+lonSpan*0.1;
- const W=800,H=440;
  const hi=highlight instanceof Set?highlight:null;
- const raw=placed.map(({f,p})=>({f,x:(p.lon-minLon)/(maxLon-minLon)*(W-96)+48,y:(maxLat-p.lat)/(maxLat-minLat)*(H-72)+32}));
- raw.sort((a,b)=>(hi&&hi.has(a.f.id)?1:0)-(hi&&hi.has(b.f.id)?1:0));
- const used=[];
- for(const dot of raw){
-  let x=dot.x,y=dot.y;
-  for(let n=0;n<18&&used.some(u=>Math.hypot(u.x-x,u.y-y)<26);n++){
-   const ang=n*1.15;
-   x=dot.x+Math.cos(ang)*(18+n*2.4);
-   y=dot.y+Math.sin(ang)*(14+n*2);
-  }
-  used.push({f:dot.f,x:Math.max(20,Math.min(W-20,x)),y:Math.max(20,Math.min(H-20,y))});
- }
- const dots=used.map(({f,x,y})=>{
-  const on=!hi||hi.has(f.id);
-  return `<a class="pin${on?'':' dim'}" data-area="${f.area}" href="/facilities/${f.id}/"><circle class="hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?8:5}"></circle><title>${esc(f.name)}, ${esc(f.city)}</title></a>`;
- }).join('');
+ const pins=all.flatMap(f=>{
+  const p=pinById.get(f.id);
+  if(!p)return [];
+  return [{id:f.id,name:f.name,city:f.city,area:f.area,lat:p.lat,lon:p.lon,on:!hi||hi.has(f.id)}];
+ });
  const legend=areas.map(a=>`<li><i style="background:${AREA_COLOR[a.slug]}"></i><a href="/${a.slug}/">${esc(a.name)}</a></li>`).join('');
- return `<figure class="map-fig"><svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of published storage addresses around Phoenix"><rect class="map-bg" width="${W}" height="${H}"/><path class="map-ridge" d="M0 210c160-40 280 30 460-20s220 10 340-40v120c-120 40-220-10-340 20S160 250 0 300z"/><path class="map-ground" d="M0 430c180-50 300 20 480-10s220 10 320-30v230H0z"/>${dots}</svg><ul class="legend">${legend}</ul><figcaption>Each dot is the published street address, matched on December 18, 2026. Most matches are from the U.S. Census Bureau geocoder. Two are from OpenStreetMap. Dots on the same block are moved slightly apart so each one can be selected. Absolute RV in Guadalupe did not match, so it is not shown. These are not photos of the lots. &copy; OpenStreetMap contributors.</figcaption></figure>`;
+ const data=JSON.stringify(pins).replace(/</g,'\\u003c');
+ return `<figure class="map-fig"><div class="gmap" data-map role="region" aria-label="Google map of published storage addresses around Phoenix"></div><script type="application/json" data-map-pins>${data}</script><ul class="legend">${legend}</ul></figure>`;
 }
 const stats=`<div class="stats six"><div><b>${all.length}</b><span>facilities</span></div><div><b>${withPrice}</b><span>with prices online</span></div><div><b>${covered.length}</b><span>list covered spaces</span></div><div><b>${dump.length}</b><span>list a dump station</span></div><div><b>${day.length}</b><span>list 24 hour access</span></div><div><b>${cities}</b><span>${cities===1?'city':'cities'}</span></div></div>`;
 const tiles=`<ul class="tiles">${areas.map(a=>tile('/'+a.slug+'/',a.name,`${a.list.length} facilities. ${a.blurb}.`)).join('')}${c?tile('/covered/','Covered storage',`${covered.length} facilities list a roof or canopy.`):''}${tile('/dump-station/','Dump stations',`${dump.length} facilities list an onsite dump station.`)}${day.length?tile('/24-hour/','24 hour access',`${day.length} facilities list round the clock gate access.`):''}${rows.length?tile('/prices/','Prices online',`${withPrice} facilities publish monthly prices.`):''}</ul>`;
 const different=`<h2>How this guide is different</h2><div class="grid-2"><div class="panel"><h3>Facts from the facility</h3><p>Every price, gate hour and amenity comes from the facility's own website. If the site does not say, the listing says it is not listed online.</p></div><div class="panel"><h3>One listing, every match</h3><p>Each facility has its own page. A lot with covered spaces and a dump station also shows up on the covered page, the dump station page and its area page.</p></div><div class="panel"><h3>A date on every card</h3><p>Each listing shows the day we read that website. The latest check was ${nice(latest)}.</p></div></div>`;
-page({url:'/',home:true,title:'Phoenix RV and Boat Storage, with the facts checked',desc:`Compare ${all.length} RV and boat storage facilities around Phoenix by price, space type, power, dump station and gate hours. Facts checked against each facility's own website.`,h1:'RV and boat storage in Phoenix, with the facts checked',intro:`${all.length} facilities across the Valley. Prices, space types, power and dump stations quoted from each facility's own website, with the date we checked.`,
+page({url:'/',home:true,title:'Phoenix RV and Boat Storage, with the facts checked',desc:`Compare ${all.length} RV and boat storage facilities around Phoenix by price, space type, power, dump station and gate hours. Facts checked against each facility's own website.`,h1:'RV and boat storage in Phoenix, compared',intro:`${all.length} facilities across the Valley. Prices, space types, power and dump stations quoted from each facility's own website, with the date we checked.`,
  body:`<div class="wrap">${stats}<h2>Find storage by what you need</h2>${tiles}<h2>Where they are</h2>${mapBlock()}<h2 id="list">The facilities</h2>${filterChecks}${list(order(all))}${different}</div>${faqHtml(faqs)}`,
  ld:[listLd('RV and boat storage in Phoenix',order(all)),faqLd(faqs)],lastmod:latest});
 
@@ -197,7 +192,7 @@ for(const a of areas){
  const best=pr.length?pr.map(f=>({f,p:low(f)})).sort((x,y)=>x.p.monthly-y.p.monthly)[0]:null;
  const cnt=(n,x)=>`${n===0?'none list':n===1?'one lists':n+' list'} ${x}`;
  const sum=`Of the ${a.list.length} facilities here, ${cnt(cv,'covered spaces')} and ${cnt(d,'a dump station')}.${best?` The lowest published price is ${money(best.p.monthly)} a month at ${esc(best.f.name)} for ${/^(8|11|18)/.test(best.p.size)?'an':'a'} ${esc(best.p.size)} ${best.p.type==='parking'?'parking':best.p.type} space.`:''}`;
- page({url:`/${a.slug}/`,title:`${a.title} | Prices and Amenities`,desc:`${a.intro.split('.')[0]}. See space types, gate hours and published prices.`,h1:a.title,intro:a.intro,crumb:a.name,lastmod:maxChecked(a.list),
+ page({url:`/${a.slug}/`,title:`${a.title} | Prices and Amenities`,desc:`${a.intro.split('.')[0]}. See space types, gate hours and published prices.`,h1:a.title,intro:a.intro,crumb:a.name,area:a.slug,lastmod:maxChecked(a.list),
  body:`<section><div class="wrap"><p class="lead">${sum}</p>${mapBlock(new Set(a.list.map(f=>f.id)))}${filters}${list(a.list)}</div></section><section><div class="wrap"><h2>Other areas</h2><ul class="tiles">${areas.filter(x=>x!==a).map(x=>tile('/'+x.slug+'/',x.name,`${x.list.length} facilities. ${x.blurb}.`)).join('')}</ul></div></section>`,ld:[listLd(a.title,a.list)]});
 }
 page({url:'/prices/',title:'Phoenix RV and Boat Storage Prices by Size (December 2026)',desc:`Compare ${rows.length} published monthly prices for RV and boat storage around Phoenix, sorted from lowest to highest.`,h1:'RV and boat storage prices in Phoenix',intro:priceAns,crumb:'Prices',
@@ -206,7 +201,7 @@ page({url:'/covered/',title:'Covered RV and Boat Storage in Phoenix',desc:`Compa
  body:`<section><div class="wrap"><p class="lead">A covered space usually means a roof or canopy with open sides. Ask about roof clearance if you have a tall motorhome or a boat with a tower.</p>${filters}${list(covered)}</div></section>`,ld:[listLd('Covered RV and boat storage in Phoenix',covered)],lastmod:maxChecked(covered)});
 page({url:'/dump-station/',title:'Phoenix RV Storage With a Dump Station',desc:`${dump.length} Phoenix area RV storage facilities that list an onsite dump station, with gate hours and space types.`,h1:'Phoenix RV storage with a dump station',intro:`These ${dump.length} facilities list an onsite dump station, so you can empty your tanks before you park.`,crumb:'Dump stations',
  body:`<section><div class="wrap"><p class="lead">Ask whether the dump station is included in your rent and whether it has its own hours.</p>${filters}${list(dump)}</div></section>`,ld:[listLd('Phoenix RV storage with a dump station',dump)],lastmod:maxChecked(dump)});
-if(day.length)page({url:'/24-hour/',title:'Phoenix RV Storage With 24 Hour Access',desc:`${day.length} Phoenix area RV storage facilities that list 24 hour gate access on their websites.`,h1:'Phoenix RV storage with 24 hour access',intro:`These ${day.length} facilities list round the clock access on their websites. Ask whether the gate code works all night and whether the office keeps shorter hours.`,crumb:'24 hour access',
+if(day.length)page({url:'/24-hour/',title:'Phoenix RV Storage With 24 Hour Access',desc:`${day.length} Phoenix area RV storage facilities that list 24 hour gate access on their websites.`,h1:'Phoenix RV storage with 24 hour access',intro:`These ${day.length} facilities list round the clock access on their websites. Ask whether the gate code works all night and whether the office keeps shorter hours.`,crumb:'24 hour access',noindex:day.length<MIN,
  body:`<section><div class="wrap"><p class="lead">Gate access and office hours are not always the same. Confirm both before you book.</p>${filters}${list(day)}</div></section>`,ld:[listLd('Phoenix RV storage with 24 hour access',day)],lastmod:maxChecked(day)});
 function blurb(f){
  const p=low(f);
@@ -243,14 +238,16 @@ for(const f of order(all)){
  if(f.prices.length)hubs.push(tile('/prices/','Prices','Published monthly prices'));
  hubs.push(tile('/how-to-choose/','What to compare','Questions to ask before you book'));
  const rels=(area?area.list:order(all)).filter(x=>x.id!==f.id).slice(0,3);
- page({url:`/facilities/${f.id}/`,title:`${f.name} in ${f.city} | RV and Boat Storage`,desc:plainDesc(f),h1:f.name,intro:blurb(f),crumb:area?[{name:area.name,href:'/'+area.slug+'/'},{name:f.name}]:f.name,lastmod:f.checked,
+ page({url:`/facilities/${f.id}/`,title:facilityTitle(f),desc:plainDesc(f),h1:f.name,intro:blurb(f),area:f.area,crumb:area?[{name:area.name,href:'/'+area.slug+'/'},{name:f.name}]:f.name,lastmod:f.checked,
   body:`<section><div class="wrap">${mapBlock(new Set([f.id]))}${pinById.has(f.id)?'':`<p class="lead">The published address did not match a Census or OpenStreetMap point, so this facility is not on the map.</p>`}<dl>${details(f)}</dl>${actions(f)}<p class="src">Details checked on the facility's website on ${nice(f.checked)}. <a href="/about/#corrections">Send a correction</a>.</p><h2>Compare this listing</h2><ul class="tiles">${hubs.join('')}</ul>${rels.length?`<h2>Other facilities in ${esc(area?area.name:f.city)}</h2><ul class="tiles">${rels.map(r=>tile('/facilities/'+r.id+'/',r.name,`${r.city}. ${r.address.split(',')[0]}`)).join('')}</ul>`:''}</div></section>`,
   ld:[facilityLd(f),{'@type':'WebPage',url:origin+'/facilities/'+f.id+'/',name:f.name,mainEntity:{'@id':origin+'/facilities/'+f.id+'/#facility'}}]});
 }
 page({url:'/how-to-choose/',title:'What to Compare Before You Book RV Storage in Phoenix',desc:`A checklist for Phoenix RV and boat storage: published prices, covered spaces, dump stations and gate hours, drawn from ${all.length} facility websites.`,h1:'What to compare before you book',intro:'Use this checklist with the listings in the guide. Every figure comes from a facility website, and the facility still has to confirm price and availability.',crumb:'What to compare',lastmod:latest,
  body:`<section><div class="wrap"><h2>Price</h2><p class="lead">${priceAns} <a href="/prices/">See every published price</a>.</p><h2>A roof or open parking</h2><p class="lead">${covered.length} facilities list covered spaces. Shade limits sun exposure on roofs, seals, tires and upholstery through a Phoenix summer. Ask about clearance if you have a tall motorhome or a boat with a tower. <a href="/covered/">Compare covered storage</a>.</p><h2>Dump station</h2><p class="lead">${dump.length} of ${all.length} facilities list an onsite dump station. Ask whether it is included in the rent and whether it keeps shorter hours than the gate. <a href="/dump-station/">See dump stations</a>.</p>${day.length?`<h2>Gate hours</h2><p class="lead">${day.length} facilities list 24 hour access. Gate hours and office hours are not always the same. <a href="/24-hour/">See 24 hour access</a>.</p>`:''}<h2>Questions to ask the facility</h2><p class="lead">Ask for the exact space length and door clearance, whether power runs all day or on a timer, the gate hours, any admin fee, and whether the advertised price goes up after a promotion ends.</p><p class="lead">The order of listings is not a rating. Read <a href="/about/">how we check</a> each website.</p></div></section>`});
 page({url:'/about/',title:`How We Check Listings | ${cfg.siteName}`,desc:'How this guide chooses facilities, where the details come from and how the order works.',h1:'How we check listings',intro:'This guide helps RV and boat owners compare storage around Phoenix without opening 25 websites.'.replace('25',all.length),crumb:'How we check',lastmod:latest,
- body:`<section><div class="wrap"><h2>Where the details come from</h2><p class="lead">We read each facility's own website and record what it says about prices, space types, length, power, dump stations and access. If a website does not mention something, we say it is not listed online. We have not visited the facilities. Our last check was on ${nice(latest)}.</p><p class="lead">The drawings on each card are illustrations, not photos of the lot. The map marks the published street address. It is not a photo either.</p></div></section><section><div class="wrap"><h2>Which facilities are included</h2><p class="lead">A facility is listed only if its website says it stores RVs, boats or other vehicles. Storage facilities that we could not confirm are left out.</p></div></section><section><div class="wrap"><h2>How the order works</h2><p class="lead">Facilities with the most confirmed details appear first. The order is not a quality rating. Any paid placement will be labeled Sponsored and shown at the top.</p></div></section><section><div class="wrap"><h2 id="corrections">How to send a correction</h2><p class="lead">${cfg.contactEmail?`Email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with`:'Send'} the facility name, the detail that looks wrong, and the page on the facility website that shows the current fact. We update the listing after we read that page.</p><p class="lead">For a short checklist before you call a facility, read <a href="/how-to-choose/">what to compare</a>.</p></div></section>`});
+ body:`<section><div class="wrap"><h2>Where the details come from</h2><p class="lead">We read each facility's own website and record what it says about prices, space types, length, power, dump stations and access. If a website does not mention something, we say it is not listed online. We have not visited the facilities. Our last check was on ${nice(latest)}.</p><p class="lead">The drawings on each card are illustrations, not photos of the lot. The map is Google Maps, with a pin on each published street address.</p></div></section><section><div class="wrap"><h2>Which facilities are included</h2><p class="lead">A facility is listed only if its website says it stores RVs, boats or other vehicles. Storage facilities that we could not confirm are left out.</p></div></section><section><div class="wrap"><h2>How the order works</h2><p class="lead">Facilities with the most confirmed details appear first. The order is not a quality rating. Any paid placement will be labeled Sponsored and shown at the top.</p></div></section><section><div class="wrap"><h2 id="corrections">How to send a correction</h2><p class="lead">${cfg.contactEmail?`Email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with`:'Send'} the facility name, the detail that looks wrong, and the page on the facility website that shows the current fact. We update the listing after we read that page.</p><p class="lead">For a short checklist before you call a facility, read <a href="/how-to-choose/">what to compare</a>.</p></div></section>`});
+page({url:'/privacy/',title:`Privacy | ${cfg.siteName}`,desc:'What this site records when you visit, and how email to the guide is used.',h1:'Privacy',intro:'This page says what the site sends to analytics, and what happens if you email us.',crumb:'Privacy',lastmod:latest,
+ body:`<section><div class="wrap"><h2>Analytics</h2><p class="lead">The site loads Google Tag Manager, container ${esc(cfg.analyticsId||'not set')}. That container can store a cookie and receive the address of the page you view.</p><p class="lead">A click on a call button, a facility website, a directions link, a filter, or a correction link also sends an event. The event can include the facility id, the area, and the page path. The site does not send the words you type into search, and it does not send your email address.</p><h2>Map</h2><p class="lead">Pages with a map load Google Maps so it can draw the Valley and the facility pins. Google receives the address of the page and your IP address in order to show the map.</p><h2>Email</h2><p class="lead">${cfg.contactEmail?`Messages you send to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> are read so we can reply about a listing or a correction.`:'This site does not publish an email address.'}</p><p class="lead">${cfg.contactEmail?`To ask about this page, email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.`:''}</p></div></section>`});
 if(cfg.advertise.enabled&&cfg.advertise.paymentLink)page({url:'/advertise/',noindex:true,title:`Advertise | ${cfg.siteName}`,desc:'Advertise your storage facility.',h1:'Advertise your facility',intro:esc(cfg.advertise.offer),crumb:'Advertise',body:`<section><div class="wrap"><p class="act"><a class="btn p" href="${esc(cfg.advertise.paymentLink)}" rel="noopener">Get a sponsored listing</a></p></div></section>`});
 page({url:'/404.html',noindex:true,title:`Page not found | ${cfg.siteName}`,desc:'Page not found.',h1:'We could not find that page',intro:'Go back to the <a href="/">full list of facilities</a> or choose an area below.',body:`<section><div class="wrap">${areaCards}</div></section>`});
 

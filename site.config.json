@@ -2,7 +2,8 @@
   "domain": "phoenixrvandboatstorageguide.com",
   "siteName": "Phoenix RV & Boat Storage Guide",
   "contactEmail": "hello@phoenixrvandboatstorageguide.com",
-  "analyticsId": "",
+  "analyticsId": "GTM-5TJS7F59",
+  "mapsApiKey": "AIzaSyCBAiEopw4bxcoEeydTZwmPg0Vex3t2zIc",
   "advertise": {
     "enabled": false,
     "offer": "",
