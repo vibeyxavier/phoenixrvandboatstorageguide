@@ -38,5 +38,5 @@ This is a static directory of RV and boat storage around Phoenix. It has no fram
 
 ## Still to do by the owner
 1. Turn on Cloudflare Email Routing so the contact address receives mail.
-2. Create a Google Analytics property, put its ID in `analyticsId` and rebuild. Turn off "Site search" under enhanced measurement. The privacy page updates itself.
+2. In Google Analytics, turn off "Site search" under enhanced measurement. The Measurement ID is already in `analyticsId`.
 3. Verify the domain in Google Search Console and submit `/sitemap.xml`.
