@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://phoenixrvandboatstorageguide.com/sitemap.xml
