@@ -41,7 +41,7 @@ a{color:var(--fairway-strong)}a:hover{text-decoration-thickness:2px}
 .hero-art svg{width:100%;height:100%;display:block}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08131be6 0%,#08131bb3 42%,#08131b33 100%)}
 .hero .inner{position:relative;z-index:1;width:100%;padding:3.2rem 0 4.2rem}
-.hero h1{color:#fff;max-width:16ch}
+.hero h1{color:#fff;max-width:22ch}
 .hero p{color:#f1f4f6;max-width:46ch;font-size:1.12rem;margin-top:.8rem}
 .big-search{position:relative;max-width:620px;margin-top:1.1rem}
 .big-search svg{position:absolute;left:.9rem;top:16px;color:#0b2340}
