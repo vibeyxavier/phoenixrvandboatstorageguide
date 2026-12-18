@@ -9,15 +9,17 @@ for(const f of files){
  const desc=h.match(/<meta name="description" content="([^"]*)">/)?.[1];
  if(!desc)err.push(`${f}: no description`);else if(descriptions.has(desc))err.push(`${f}: same description as ${descriptions.get(desc)}`);else descriptions.set(desc,f);
  if((h.match(/<h1/g)||[]).length!==1)err.push(`${f}: needs exactly one h1`);
- const noindex=h.includes('name="robots" content="noindex"');
+ const noindex=/name="robots" content="noindex/.test(h);
  const canon=[...h.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(m=>m[1]);
  if(noindex&&canon.length)err.push(`${f}: noindex page has a canonical`);
  if(!noindex){if(canon.length!==1)err.push(`${f}: expected one canonical`);else if(canonicals.has(canon[0]))err.push(`${f}: duplicate canonical ${canon[0]}`);else canonicals.set(canon[0],f);}
  if(!noindex&&f!=='dist/index.html'&&!h.includes('aria-label="Breadcrumb"'))err.push(`${f}: missing breadcrumb`);
  for(const m of h.matchAll(/href="(\/[^"]*)"/g)){const [u,hash]=m[1].split('#');const p=u.endsWith('/')?path.join('dist',u,'index.html'):path.join('dist',u);
   if(!fs.existsSync(p))err.push(`${f}: broken link ${m[1]}`);else if(hash&&!fs.readFileSync(p,'utf8').includes(`id="${hash}"`))err.push(`${f}: missing anchor ${m[1]}`)}
+ if(!h.includes('property="og:image"'))err.push(`${f}: no share image`);
  for(const m of h.matchAll(/ld\+json">(.*?)<\/script>/g)){const data=JSON.parse(m[1]);const blob=JSON.stringify(data);if(/aggregateRating|reviewCount|"review"/.test(blob))err.push(`${f}: schema includes a rating or review`);}
 }
+if(!fs.existsSync('dist/og.png'))err.push('dist/og.png is missing');
 const sm=fs.readFileSync('dist/sitemap.xml','utf8');
 const blocks=sm.split('<url>').slice(1);
 const locs=blocks.map(b=>b.match(/<loc>([^<]+)<\/loc>/)[1]);
