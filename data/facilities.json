@@ -1,0 +1,766 @@
+[
+  {
+    "id": "luxury-storage-rv-boat",
+    "name": "Luxury Storage RV & Boat",
+    "area": "north-phoenix",
+    "city": "Phoenix",
+    "address": "1331 E Carefree Hwy, Phoenix, AZ 85085",
+    "phone": "602-412-1049",
+    "website": "https://www.luxurystorageboatandrv.com/",
+    "types": [
+      "covered"
+    ],
+    "power": "20 amp for battery charging, with a 30 amp 12x50 space advertised",
+    "dumpStation": true,
+    "washBay": null,
+    "paved": true,
+    "access": null,
+    "maxLength": null,
+    "prices": [
+      {
+        "size": "12x45",
+        "type": "covered",
+        "monthly": 317
+      }
+    ],
+    "security": "24/7 video surveillance",
+    "notes": "RV and boat wash and wax services are offered by appointment.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "deer-valley-mini-rv-storage",
+    "name": "Deer Valley Mini & RV Storage",
+    "area": "north-phoenix",
+    "city": "Phoenix",
+    "address": "1930 W Adobe Dr, Phoenix, AZ 85027",
+    "phone": "623-869-7010",
+    "website": "https://www.deervalleystorage.com/",
+    "types": [
+      "covered",
+      "uncovered",
+      "enclosed"
+    ],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": null,
+    "maxLength": "40 ft",
+    "prices": [],
+    "security": "24/7 recorded video, access gates and resident managers",
+    "notes": "Spaces run from 15 to 40 ft. The covered spaces are 20 ft.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "north-phoenix-rv-boat-storage",
+    "name": "North Phoenix RV Boat Storage",
+    "area": "north-phoenix",
+    "city": "Phoenix",
+    "address": "22210 N 19th Ave, Phoenix, AZ 85027",
+    "phone": "623-748-0807",
+    "website": "https://www.phoenixrvboatstorage.com/",
+    "types": [],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "5 AM to 10 PM daily",
+    "maxLength": "40 ft",
+    "prices": [],
+    "security": "24 hour video and individual gate codes",
+    "notes": "Spaces run from 15 to 40 ft.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "deer-valley-ii-self-storage",
+    "name": "Deer Valley II Self Storage",
+    "area": "north-phoenix",
+    "city": "Phoenix",
+    "address": "20550 N 19th Ave, Phoenix, AZ 85027",
+    "phone": "623-582-0252",
+    "website": "https://www.arizonastoragecenters.com/deer-valley-self-storage/",
+    "types": [
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "6 AM to 9 PM daily",
+    "maxLength": null,
+    "prices": [
+      {
+        "size": "9x20 or 11x30",
+        "type": "uncovered",
+        "monthly": 116
+      }
+    ],
+    "security": "Personal gate codes and recorded video",
+    "notes": "The site shows parking from $116 in one table and from $125 in another, and asks you to call for availability.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "north-phoenix-storage",
+    "name": "North Phoenix Storage",
+    "area": "north-phoenix",
+    "city": "Phoenix",
+    "address": "21835 N 21st Ave, Phoenix, AZ 85027",
+    "phone": "623-582-6406",
+    "website": "https://northphoenixstorage.com/",
+    "types": [],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "5 AM to 10 PM daily",
+    "maxLength": "40 ft",
+    "prices": [],
+    "security": "24 hour video, gated access and onsite managers",
+    "notes": "Vehicle spaces run from 15 to 40 ft.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "rv-hideaway",
+    "name": "RV Hideaway",
+    "area": "north-phoenix",
+    "city": "Phoenix",
+    "address": "3148 E Mohawk Ln, Phoenix, AZ 85050",
+    "phone": "480-232-8363",
+    "website": "https://www.rvhideaway.net/",
+    "types": [
+      "covered",
+      "uncovered"
+    ],
+    "power": "Hookup on a timer, two hours each night",
+    "dumpStation": true,
+    "washBay": null,
+    "paved": null,
+    "access": null,
+    "maxLength": null,
+    "prices": [],
+    "security": "Onsite security system and coded gate",
+    "notes": "",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "bluegate-el-mirage",
+    "name": "BlueGate RV, Boat & Self Storage",
+    "area": "west-valley",
+    "city": "El Mirage",
+    "address": "9355 N El Mirage Rd, El Mirage, AZ 85335",
+    "phone": "623-935-1480",
+    "website": "https://bluegateboatrv.com/locations/arizona/phoenix/bluegate-phoenix/",
+    "types": [
+      "covered",
+      "uncovered",
+      "enclosed"
+    ],
+    "power": "Included on some covered and enclosed spaces",
+    "dumpStation": true,
+    "washBay": true,
+    "paved": null,
+    "access": "6 AM to 10 PM daily",
+    "maxLength": "60 ft",
+    "prices": [
+      {
+        "size": "18 ft",
+        "type": "uncovered",
+        "monthly": 65
+      },
+      {
+        "size": "24 ft",
+        "type": "uncovered",
+        "monthly": 74
+      },
+      {
+        "size": "35 ft",
+        "type": "uncovered",
+        "monthly": 91
+      },
+      {
+        "size": "40 ft",
+        "type": "uncovered",
+        "monthly": 97
+      },
+      {
+        "size": "50 ft",
+        "type": "uncovered",
+        "monthly": 114
+      },
+      {
+        "size": "26 ft",
+        "type": "covered",
+        "monthly": 146
+      },
+      {
+        "size": "40 ft",
+        "type": "covered",
+        "monthly": 166
+      },
+      {
+        "size": "50 ft with power",
+        "type": "covered",
+        "monthly": 184
+      },
+      {
+        "size": "60 ft with power",
+        "type": "covered",
+        "monthly": 211
+      },
+      {
+        "size": "12x24 with power",
+        "type": "enclosed",
+        "monthly": 238
+      },
+      {
+        "size": "12x50 with power",
+        "type": "enclosed",
+        "monthly": 294
+      }
+    ],
+    "security": "24/7 video, perimeter fence and keypad gate",
+    "notes": "These are the discounted rates shown online. Higher regular rates are listed beside them.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "honey-bee-el-mirage",
+    "name": "Honey Bee RV Storage",
+    "area": "west-valley",
+    "city": "El Mirage",
+    "address": "8750 N Dysart Rd, El Mirage, AZ 85335",
+    "phone": "623-535-4867",
+    "website": "https://www.honeybeerv.com/rv-storage-locations/az/el-mirage/8750-n-dysart-road",
+    "types": [
+      "covered",
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": true,
+    "washBay": null,
+    "paved": null,
+    "access": "5 AM to 10 PM daily",
+    "maxLength": null,
+    "prices": [],
+    "security": "Walled lot, monitored cameras and personal gate codes",
+    "notes": "Covered spaces are described as fully paved. A 10% military discount is advertised.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "premier-rv-self-storage",
+    "name": "Premier RV & Self Storage",
+    "area": "west-valley",
+    "city": "El Mirage",
+    "address": "8030 N El Mirage Rd, El Mirage, AZ 85335",
+    "phone": "623-536-2856",
+    "website": "https://www.armored-mini-storage.com/self-storage-el-mirage-az-f6698",
+    "types": [
+      "covered",
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": true,
+    "washBay": null,
+    "paved": null,
+    "access": "5 AM to midnight daily",
+    "maxLength": "80 ft pull through",
+    "prices": [],
+    "security": "Keypad gate and cameras",
+    "notes": "",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "arrowhead-rv-boat-storage",
+    "name": "Arrowhead RV & Boat Storage",
+    "area": "west-valley",
+    "city": "Peoria",
+    "address": "9701 W Peoria Ave, Peoria, AZ 85345",
+    "phone": "623-537-4200",
+    "website": "https://arrowheadstorage.com/",
+    "types": [
+      "covered",
+      "uncovered",
+      "enclosed"
+    ],
+    "power": null,
+    "dumpStation": true,
+    "washBay": true,
+    "paved": null,
+    "access": "24 hours",
+    "maxLength": null,
+    "prices": [],
+    "security": "24 hour video, lighting and onsite managers",
+    "notes": "The dump station and RV wash bay are both covered.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "got-storage-peoria",
+    "name": "Got Storage",
+    "area": "west-valley",
+    "city": "Peoria",
+    "address": "7590 W Olive Ave, Peoria, AZ 85345",
+    "phone": "623-878-1888",
+    "website": "https://totalstoragesolutions.com/storage-locations/arizona/peoria-storage-units/7590-w-olive-ave/",
+    "types": [],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "6 AM to 10 PM daily",
+    "maxLength": "32 ft",
+    "prices": [],
+    "security": "24 hour video, electronic gate and full fencing",
+    "notes": "Lists indoor and outdoor parking, with RV spaces from 9x20 to 9x32.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "arizona-self-storage-glendale",
+    "name": "Arizona Self Storage at Glendale",
+    "area": "west-valley",
+    "city": "Glendale",
+    "address": "8049 W Glendale Ave, Glendale, AZ 85303",
+    "phone": "623-263-9530",
+    "website": "https://www.selfstoragesolutions.com/facilities/arizona/glendale/arizona-self-storage-at-glendale/",
+    "types": [
+      "uncovered",
+      "enclosed"
+    ],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "5 AM to 10 PM daily",
+    "maxLength": null,
+    "prices": [
+      {
+        "size": "12x20",
+        "type": "uncovered",
+        "monthly": 114
+      },
+      {
+        "size": "10x30 drive up unit",
+        "type": "enclosed",
+        "monthly": 169
+      },
+      {
+        "size": "10x25 drive up unit",
+        "type": "enclosed",
+        "monthly": 257
+      }
+    ],
+    "security": "PIN gate, virtual guard and resident manager",
+    "notes": "The site says its 10x25 and 10x30 units can be used for a vehicle, RV or boat.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "river-crossing-avondale",
+    "name": "River Crossing Self Storage",
+    "area": "west-valley",
+    "city": "Avondale",
+    "address": "12100 W Van Buren St, Avondale, AZ 85323",
+    "phone": "623-925-5675",
+    "website": "https://totalstoragesolutions.com/storage-locations/arizona/avondale-storage-units/12100-w-van-buren-st/",
+    "types": [
+      "covered",
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "6 AM to 7 PM daily",
+    "maxLength": null,
+    "prices": [],
+    "security": "24 hour video, electronic gate and onsite manager",
+    "notes": "",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "recnation-mesa",
+    "name": "RecNation RV & Boat Storage",
+    "area": "east-valley",
+    "city": "Mesa",
+    "address": "1921 W 1st Ave, Mesa, AZ 85202",
+    "phone": "480-685-9252",
+    "website": "https://www.recnationstorage.com/storage-facility/az/mesa/1921-west-1st-avenue/",
+    "types": [
+      "covered",
+      "uncovered"
+    ],
+    "power": "3, 30 or 50 amp options",
+    "dumpStation": true,
+    "washBay": null,
+    "paved": true,
+    "access": "24 hours",
+    "maxLength": "70 ft",
+    "prices": [
+      {
+        "size": "11x20",
+        "type": "uncovered",
+        "monthly": 153
+      },
+      {
+        "size": "11x25",
+        "type": "uncovered",
+        "monthly": 172
+      },
+      {
+        "size": "11x30",
+        "type": "uncovered",
+        "monthly": 191
+      },
+      {
+        "size": "11x40",
+        "type": "uncovered",
+        "monthly": 210
+      },
+      {
+        "size": "10x25",
+        "type": "covered",
+        "monthly": 213
+      },
+      {
+        "size": "10x30",
+        "type": "covered",
+        "monthly": 235
+      },
+      {
+        "size": "12x40",
+        "type": "covered",
+        "monthly": 285
+      }
+    ],
+    "security": "24/7 cameras, perimeter fence and remote gate access",
+    "notes": "These are web rates. A water hose is also listed.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "mesa-rv-boat-storage",
+    "name": "Mesa RV and Boat Storage",
+    "area": "east-valley",
+    "city": "Mesa",
+    "address": "2330 W Main St, Mesa, AZ 85201",
+    "phone": "480-964-4801",
+    "website": "http://www.mesarvboatstorage.com/",
+    "types": [
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": null,
+    "maxLength": null,
+    "prices": [],
+    "security": "Secured lot",
+    "notes": "About one acre of outdoor storage for RVs, boats, motorhomes and trailers.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "vista-tempe-hardy",
+    "name": "Vista Boat & RV Storage",
+    "area": "east-valley",
+    "city": "Tempe",
+    "address": "9425 S Hardy Dr, Tempe, AZ 85284",
+    "phone": "480-793-4829",
+    "website": "https://www.vistaboatandrvstorage.com/9425-s-hardy-dr-tempe-az-85284",
+    "types": [
+      "covered",
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "24 hours",
+    "maxLength": null,
+    "prices": [],
+    "security": "",
+    "notes": "The office is open Tuesday and Thursday from 10 AM to 4 PM.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "arizona-storage-inns-tempe",
+    "name": "Arizona Storage Inns, Tempe",
+    "area": "east-valley",
+    "city": "Tempe",
+    "address": "1020 W 1st St, Tempe, AZ 85281",
+    "phone": "480-968-3133",
+    "website": "http://www.azstorage.com/self-storage-locations/tempe/tempe-az-self-storage-85281",
+    "types": [],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "6 AM to 9 PM daily",
+    "maxLength": null,
+    "prices": [
+      {
+        "size": "10x20",
+        "type": "parking",
+        "monthly": 105
+      }
+    ],
+    "security": "Cameras and electronic gates",
+    "notes": "The site gives both 20 ft and 25 ft as the vehicle limit, so confirm the length before you book.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "tri-city-tempe",
+    "name": "Tri-City Storage Solutions",
+    "area": "east-valley",
+    "city": "Tempe",
+    "address": "1445 E McKellips Rd, Tempe, AZ 85288",
+    "phone": "480-945-0343",
+    "website": "https://www.storage-solutions.org/storage/arizona/storage-units-tempe/1445-E-McKellips-Rd-107",
+    "types": [],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "6:30 AM to 8:30 PM daily",
+    "maxLength": null,
+    "prices": [],
+    "security": "24 hour video and keypad gate",
+    "notes": "Mentions boat and RV storage but does not list specific vehicle spaces online.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "absolute-rv-guadalupe",
+    "name": "Absolute RV",
+    "area": "east-valley",
+    "city": "Guadalupe",
+    "address": "5806 E Mineral Rd, Guadalupe, AZ 85283",
+    "phone": "877-833-3237",
+    "website": "https://www.absoluterv.com/rv-storage/rv-storage-rates/",
+    "types": [
+      "covered",
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": null,
+    "maxLength": null,
+    "prices": [
+      {
+        "size": "9x20",
+        "type": "uncovered",
+        "monthly": 72.72
+      },
+      {
+        "size": "11x25",
+        "type": "uncovered",
+        "monthly": 76.34
+      },
+      {
+        "size": "12x30",
+        "type": "uncovered",
+        "monthly": 113.76
+      },
+      {
+        "size": "12x20",
+        "type": "covered",
+        "monthly": 113.66
+      },
+      {
+        "size": "12x25",
+        "type": "covered",
+        "monthly": 137.11
+      },
+      {
+        "size": "12x30",
+        "type": "covered",
+        "monthly": 164.98
+      },
+      {
+        "size": "12x35",
+        "type": "covered",
+        "monthly": 184.93
+      },
+      {
+        "size": "12x40",
+        "type": "covered",
+        "monthly": 207.45
+      },
+      {
+        "size": "14x45",
+        "type": "covered",
+        "monthly": 248.97
+      }
+    ],
+    "security": "",
+    "notes": "Listed prices include rental tax. A $10 administrative fee applies to the first month.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "pecos-storage",
+    "name": "Pecos Storage",
+    "area": "south-west-phoenix",
+    "city": "Phoenix",
+    "address": "17200 S 32nd St, Phoenix, AZ 85048",
+    "phone": "480-252-6670",
+    "website": "http://pecosstorage.com/",
+    "types": [],
+    "power": "Trickle charging",
+    "dumpStation": true,
+    "washBay": true,
+    "paved": true,
+    "access": null,
+    "maxLength": null,
+    "prices": [],
+    "security": "Gated access",
+    "notes": "",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "ahwatukee-foothills-storage",
+    "name": "Ahwatukee Foothills Storage",
+    "area": "south-west-phoenix",
+    "city": "Phoenix",
+    "address": "1023 E Frye Rd, Phoenix, AZ 85048",
+    "phone": "480-460-4446",
+    "website": "https://www.storagexperts.net/storage-locations/az/phoenix/1023-east-frye-rd",
+    "types": [
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": true,
+    "washBay": null,
+    "paved": null,
+    "access": "6 AM to 9 PM daily",
+    "maxLength": "45 ft",
+    "prices": [],
+    "security": "24/7 cameras, full fencing and electronic gate",
+    "notes": "",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "arizona-storage-inns-7th-ave-baseline",
+    "name": "Arizona Storage Inns, 502 W Baseline",
+    "area": "south-west-phoenix",
+    "city": "Phoenix",
+    "address": "502 W Baseline Rd, Phoenix, AZ 85041",
+    "phone": "602-243-3353",
+    "website": "http://www.azstorage.com/self-storage-locations/south-phoenix/phoenix-south-mountain-storage-85041",
+    "types": [
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "6 AM to 9 PM daily",
+    "maxLength": null,
+    "prices": [
+      {
+        "size": "10x20",
+        "type": "uncovered",
+        "monthly": 105
+      }
+    ],
+    "security": "Electronic gates, video and resident manager",
+    "notes": "The site says vehicle spaces are limited.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "arizona-storage-inns-16th-st-baseline",
+    "name": "Arizona Storage Inns, 1620 E Baseline",
+    "area": "south-west-phoenix",
+    "city": "Phoenix",
+    "address": "1620 E Baseline Rd, Phoenix, AZ 85042",
+    "phone": "602-232-2888",
+    "website": "http://www.azstorage.com/self-storage-locations/south-phoenix/phoenix-south-mountain-storage-85042",
+    "types": [],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "5 AM to 9 PM daily",
+    "maxLength": null,
+    "prices": [],
+    "security": "Gated access, cameras and resident manager",
+    "notes": "Space sizes are 9x20, 10x25 and 10x30.",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "arizona-storage-inns-buckeye",
+    "name": "Arizona Storage Inns, W Buckeye Rd",
+    "area": "south-west-phoenix",
+    "city": "Phoenix",
+    "address": "6750 W Buckeye Rd, Phoenix, AZ 85043",
+    "phone": "623-907-9700",
+    "website": "http://www.azstorage.com/self-storage-locations/west-phoenix/southwest-phoenix-self-storage-85043",
+    "types": [
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "6 AM to 9 PM daily",
+    "maxLength": null,
+    "prices": [
+      {
+        "size": "10x25",
+        "type": "uncovered",
+        "monthly": 125
+      },
+      {
+        "size": "10x30",
+        "type": "uncovered",
+        "monthly": 130
+      }
+    ],
+    "security": "Electronic gates, cameras and resident manager",
+    "notes": "",
+    "checked": "2026-12-18",
+    "sponsored": false
+  },
+  {
+    "id": "devon-self-storage-phoenix",
+    "name": "Devon Self Storage",
+    "area": "south-west-phoenix",
+    "city": "Phoenix",
+    "address": "4010 W Indian School Rd, Phoenix, AZ 85019",
+    "phone": "602-269-2683",
+    "website": "https://www.devonselfstorage.com/storage-locations/az/phoenix/4010-w-indian-school-rd/",
+    "types": [
+      "uncovered"
+    ],
+    "power": null,
+    "dumpStation": null,
+    "washBay": null,
+    "paved": null,
+    "access": "6 AM to 10 PM daily",
+    "maxLength": null,
+    "prices": [],
+    "security": "Full fencing, lighting and controlled gate",
+    "notes": "",
+    "checked": "2026-12-18",
+    "sponsored": false
+  }
+]
