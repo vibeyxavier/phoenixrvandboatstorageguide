@@ -1,0 +1,150 @@
+{
+  "checked": "2026-12-18",
+  "note": "Map position of the published street address. Not a facility photo and not a coordinate from the facility website.",
+  "positions": [
+    {
+      "id": "luxury-storage-rv-boat",
+      "lat": 33.79897,
+      "lon": -112.0539,
+      "source": "us-census"
+    },
+    {
+      "id": "deer-valley-mini-rv-storage",
+      "lat": 33.68747,
+      "lon": -112.1006,
+      "source": "us-census"
+    },
+    {
+      "id": "north-phoenix-rv-boat-storage",
+      "lat": 33.68773,
+      "lon": -112.09997,
+      "source": "us-census"
+    },
+    {
+      "id": "deer-valley-ii-self-storage",
+      "lat": 33.67242,
+      "lon": -112.09984,
+      "source": "us-census"
+    },
+    {
+      "id": "north-phoenix-storage",
+      "lat": 33.68413,
+      "lon": -112.10419,
+      "source": "us-census"
+    },
+    {
+      "id": "rv-hideaway",
+      "lat": 33.67338,
+      "lon": -112.01567,
+      "source": "us-census"
+    },
+    {
+      "id": "bluegate-el-mirage",
+      "lat": 33.56838,
+      "lon": -112.3244,
+      "source": "us-census"
+    },
+    {
+      "id": "honey-bee-el-mirage",
+      "lat": 33.55864,
+      "lon": -112.34178,
+      "source": "us-census"
+    },
+    {
+      "id": "premier-rv-self-storage",
+      "lat": 33.55324,
+      "lon": -112.32446,
+      "source": "us-census"
+    },
+    {
+      "id": "arrowhead-rv-boat-storage",
+      "lat": 33.58046,
+      "lon": -112.26607,
+      "source": "us-census"
+    },
+    {
+      "id": "got-storage-peoria",
+      "lat": 33.56683,
+      "lon": -112.22558,
+      "source": "us-census"
+    },
+    {
+      "id": "arizona-self-storage-glendale",
+      "lat": 33.53771,
+      "lon": -112.23342,
+      "source": "us-census"
+    },
+    {
+      "id": "river-crossing-avondale",
+      "lat": 33.44962,
+      "lon": -112.31751,
+      "source": "us-census"
+    },
+    {
+      "id": "recnation-mesa",
+      "lat": 33.41258,
+      "lon": -111.87282,
+      "source": "us-census"
+    },
+    {
+      "id": "mesa-rv-boat-storage",
+      "lat": 33.41488,
+      "lon": -111.88204,
+      "source": "us-census"
+    },
+    {
+      "id": "vista-tempe-hardy",
+      "lat": 33.32812,
+      "lon": -111.95425,
+      "source": "us-census"
+    },
+    {
+      "id": "arizona-storage-inns-tempe",
+      "lat": 33.42914,
+      "lon": -111.95284,
+      "source": "us-census"
+    },
+    {
+      "id": "tri-city-tempe",
+      "lat": 33.45121,
+      "lon": -111.91568,
+      "source": "us-census"
+    },
+    {
+      "id": "ahwatukee-foothills-storage",
+      "lat": 33.2984,
+      "lon": -112.0622,
+      "source": "us-census"
+    },
+    {
+      "id": "arizona-storage-inns-7th-ave-baseline",
+      "lat": 33.3778,
+      "lon": -112.08035,
+      "source": "us-census"
+    },
+    {
+      "id": "arizona-storage-inns-buckeye",
+      "lat": 33.43726,
+      "lon": -112.20486,
+      "source": "us-census"
+    },
+    {
+      "id": "devon-self-storage-phoenix",
+      "lat": 33.49505,
+      "lon": -112.14543,
+      "source": "us-census"
+    },
+    {
+      "id": "pecos-storage",
+      "lat": 33.29014,
+      "lon": -112.01484,
+      "source": "openstreetmap"
+    },
+    {
+      "id": "arizona-storage-inns-16th-st-baseline",
+      "lat": 33.37951,
+      "lon": -112.04566,
+      "source": "openstreetmap"
+    }
+  ]
+}
