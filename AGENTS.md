@@ -4,7 +4,7 @@ This is a static directory of RV and boat storage around Phoenix. It has no fram
 
 ## Files
 - `data/facilities.json`: every listing. This is the only place to edit facility details.
-- `data/parking-rules.json`: city RV parking rules. Set `verified` to true and fill in `read` only after reading the city's live page. Unverified cities are never published.
+- `data/parking-rules.json`: city RV parking rules. Set `verified` to true and fill in `read` only after reading the city's own page or code. If you read a saved copy, use the date of that copy. Phoenix was read from a saved copy dated 2026-12-13. Unverified cities are never published.
 - `site.config.json`: domain, site name, contact email, analytics ID and advertising settings.
 - `build.mjs`: turns the data into HTML in `dist/`.
 - `check.mjs`: checks links, titles and data.

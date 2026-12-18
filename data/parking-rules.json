@@ -1,6 +1,6 @@
 {
   "cities": [
-    {"city":"Phoenix","slug":"phoenix","verified":true,"read":"2026-12-17","area":["north-phoenix","south-west-phoenix"],
+    {"city":"Phoenix","slug":"phoenix","verified":true,"read":"2026-12-13","area":["north-phoenix","south-west-phoenix"],
      "street":"Trailers of any kind cannot be parked on a residential street except while loading or unloading. The same rule covers any vehicle rated over three quarters of a ton, which can include larger motorhomes.",
      "home":"Parking areas in the front yard and side yards must have a dustproof surface. Driveways and extra parking can cover no more than half of the required front yard.",
      "limit":"No number of hours is given for loading or unloading.",
@@ -13,10 +13,10 @@
      "sources":[{"label":"City of Mesa, common violations","url":"https://www.mesaaz.gov/Resident-Resources/Code-Compliance/Most-Common-Violations"}]},
     {"city":"Peoria","slug":"peoria","verified":true,"read":"2026-12-18","area":["west-valley"],
      "street":"RVs and trailers cannot be parked on a public street except to load or unload. After 24 hours in a row, the city presumes you are not loading.",
-     "home":"RVs and utility trailers can be kept in a garage or carport, or in a side or rear yard that is screened as the code requires.",
+     "home":"RVs and utility trailers can be kept in a garage or carport, or in a side or rear yard behind a solid block wall, wood fence or gate at least six feet high. Lots zoned for more than 35,000 square feet do not need the screening. Peoria counts boats and boat trailers as RVs.",
      "limit":"24 hours in a row in public view within any 14 days. A temporary permit extends that to 72 hours, with one permit per property every 14 days and four a year.",
      "note":"The city's rules do not override stricter recorded neighborhood covenants.",
-     "sources":[{"label":"City Code 14-106","url":"https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-53783"},{"label":"City Code 14-110","url":"https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-53835"}]},
+     "sources":[{"label":"City Code 14-106","url":"https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-53783"},{"label":"City Code 14-110","url":"https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-53835"},{"label":"City Code 14-111","url":"https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-53847"}]},
     {"city":"El Mirage","slug":"el-mirage","verified":true,"read":"2026-12-18","area":["west-valley"],
      "street":"The section we read covers parking on your own lot. It does not set a street rule for RVs.",
      "home":"Motorhomes, RVs and utility trailers must be in a garage, carport, side yard or rear yard, or behind the front of the house. They cannot sit between the front of the house and the front property line. The surface must be dust free.",
