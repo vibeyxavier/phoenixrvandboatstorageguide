@@ -46,5 +46,13 @@ if(!home.includes('maps.googleapis.com/maps/api/js'))err.push('home missing goog
 if(home.includes('<figcaption>')||home.includes('<svg class="map"'))err.push('home still has the drawn map');
 if(!home.includes('og:image'))err.push('home missing og:image');
 if(home.includes('gtag(\'config\''))err.push('home sends a config call the owner did not provide');
+const ruleCities=JSON.parse(fs.readFileSync('data/parking-rules.json','utf8')).cities;
+const rulesHtml=fs.readFileSync('dist/parking-rules/index.html','utf8');
+for(const c of ruleCities){
+ if(!c.sources?.length||c.sources.some(x=>!/^https:\/\//.test(x.url)))err.push(c.city+': parking rule needs a city source');
+ if(c.verified&&(!/^\d{4}-\d\d-\d\d$/.test(c.read||'')||!c.street||!c.home||!c.limit))err.push(c.city+': verified parking rule is missing a date or a field');
+ if(!c.verified&&rulesHtml.includes(`id="${c.slug}"`))err.push(c.city+': unverified parking rule was published');
+}
+if(/Saved copy says|Do not publish/.test(rulesHtml))err.push('parking rules draft text was published');
 if(err.length){console.error(err.join('\n'));process.exit(1)}
 console.log(`OK: ${files.length} pages, ${data.length} facilities, no broken internal links`);

@@ -143,3 +143,6 @@ main{padding-bottom:2.5rem}main:has(.band){padding-bottom:0}
  .foot-grid>div:first-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+dl.rules{grid-template-columns:1fr;margin-top:.8rem}
+@media(min-width:720px){dl.rules>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1rem}}
+dl.rules+.lead{margin-top:.8rem}dl.rules~.src{margin-top:.6rem}
