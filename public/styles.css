@@ -70,6 +70,30 @@ section{padding:.4rem 0}
 .cnt{color:var(--muted);font-size:.95rem;margin:.4rem 0 .8rem}
 .ls{display:grid;gap:.9rem}
 .card{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper);padding:1.1rem 1.15rem;display:grid;gap:.85rem}
+.art{width:100%;height:auto;aspect-ratio:120/64;border-radius:10px;display:block}
+.card-main{display:grid;gap:.85rem;min-width:0}
+.pin .hit,.pin[data-area] .hit{fill:transparent;stroke:none}
+@media(min-width:720px){
+ .card{grid-template-columns:200px minmax(0,1fr);align-items:start}
+ .art{width:200px}
+}
+.map{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--radius);background:#0b2340}
+.map-bg{fill:#0b2340}
+.map-ridge{fill:#14324f}
+.map-ground{fill:#1b4a38}
+.pin circle{stroke:#fff;stroke-width:2}
+.pin.dim circle{opacity:.32}
+.pin:hover circle,.pin:focus circle{stroke:#e9dcc0;stroke-width:3}
+.pin[data-area="north-phoenix"] circle{fill:#7dcea0}
+.pin[data-area="west-valley"] circle{fill:#f0d78c}
+.pin[data-area="east-valley"] circle{fill:#f0b27a}
+.pin[data-area="south-west-phoenix"] circle{fill:#85c1e9}
+.map-fig{margin:1rem 0 .4rem}
+.map-fig figcaption{color:var(--muted);font-size:.86rem;max-width:72ch;margin-top:.6rem}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;list-style:none;margin:.7rem 0 0;padding:0;font-size:.92rem}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem;vertical-align:-1px}
+.legend a{color:var(--text);text-decoration:none}
+.legend a:hover{text-decoration:underline}
 .card h3 a{color:inherit;text-decoration:none}
 .card h3 a:hover,.card h3 a:focus-visible{text-decoration:underline}
 .card[hidden]{display:none}
